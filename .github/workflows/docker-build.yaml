@@ -68,10 +68,9 @@ jobs:
         with:
           images: ghcr.io/wikiteq/${{ env.IMAGE_NAME }}
           tags: |
-            type=ref,event=branch
-            type=ref,event=pr
-            type=raw,value=${{ steps.sha.outputs.sha }}
-            type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'master') }}
+            type=ref,event=pr,suffix=-{{date 'YYYYMMDD'}}-{{sha}}
+            type=sha,format=short,prefix={{date 'YYYYMMDD'}}-,enable=${{ github.event_name != 'pull_request' }}
+            type=raw,value=latest,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
           labels: |
             org.opencontainers.image.revision=${{ steps.sha.outputs.sha }}
 
