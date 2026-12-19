@@ -60,6 +60,9 @@ jobs:
           DOCKER_METADATA_PR_HEAD_SHA: 'true'
         with:
           images: ghcr.io/wikiteq/${{ env.IMAGE_NAME }}
+          # PR builds: <pr_number>-YYYYMMDD-<sha>
+          # master: latest + YYYYMMDDHHmmss-<sha>
+          # Use `regex:^(?<patch>\\d{14})-[0-9a-f]{7}$` for Renovate versioning
           tags: |
             type=ref,event=pr,suffix=-{{date 'YYYYMMDD'}}-{{sha}}
             type=sha,format=short,prefix={{date 'YYYYMMDDHHmmss'}}-,enable=${{ github.event_name == 'push' && github.ref == 'refs/heads/master' }}
